@@ -5,31 +5,34 @@ const sliderData = [
         rating: "8.5",
         duration: "1h 30m",
         genres: ["Action", "Adventure", "Drama"],
-        bgClass: "slide-bg-1"
+        image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1920",
+        overlay: "rgba(0, 0, 0, 0.5)"
     },
     {
         title: "Galactic Odyssey",
         rating: "7.9",
         duration: "2h 15m",
         genres: ["Sci-Fi", "Adventure", "Mystery"],
-        bgClass: "slide-bg-2"
+        image: "images/slider/slide2.jpg",
+        overlay: "rgba(0, 0, 0, 0.5)"
     },
     {
         title: "Shadows of the Past",
         rating: "9.1",
         duration: "1h 45m",
         genres: ["Thriller", "Drama", "Mystery"],
-        bgClass: "slide-bg-3"
+        image: "images/slider/slide3.jpg",
+        overlay: "rgba(0, 0, 0, 0.6)"
     },
     {
         title: "The Last Frontier",
         rating: "8.7",
         duration: "2h 05m",
         genres: ["Adventure", "Drama", "Action"],
-        bgClass: "slide-bg-4"
+        image: "images/slider/slide4.jpg",
+        overlay: "rgba(0, 0, 0, 0.5)"
     }
 ];
-
 let currentSlide = 0;
 let sliderInterval;
 const SLIDE_DURATION = 5000;
@@ -43,30 +46,38 @@ const heroSlider = document.getElementById('heroSlider');
 // Render slides
 sliderData.forEach((slide, index) => {
     const slideEl = document.createElement('div');
-    slideEl.className = `slide ${slide.bgClass} ${index === 0 ? 'active' : ''}`;
+    slideEl.className = `slide ${index === 0 ? 'active' : ''}`;
+    slideEl.style.backgroundImage = `url('${slide.image}')`;
+    slideEl.style.backgroundSize = 'cover';
+    slideEl.style.backgroundPosition = 'center';
+    slideEl.style.backgroundRepeat = 'no-repeat';
+    
     slideEl.innerHTML = `
-        <div class="slide__rating">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFD700">
-                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-            </svg>
-            ${slide.rating}
-        </div>
-        <h1 class="slide__title">${slide.title}</h1>
-        <div class="slide__duration">Duration: ${slide.duration}</div>
-        <div class="slide__genres">
-            ${slide.genres.map((g, i) => `
-                <span>${g}</span>
-                ${i < slide.genres.length - 1 ? '<span class="slide__divider">|</span>' : ''}
-            `).join('')}
-        </div>
-        <div class="slide__buttons">
-            <button class="slide__button slide__button--primary">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M8 5v14l11-7z"/>
+        <div class="slide__overlay" style="background: ${slide.overlay};"></div>
+        <div class="slide__content">
+            <div class="slide__rating">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#FFD700">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
-                Play Now
-            </button>
-            <button class="slide__button slide__button--secondary">Trailer</button>
+                ${slide.rating}
+            </div>
+            <h1 class="slide__title">${slide.title}</h1>
+            <div class="slide__duration">Duration: ${slide.duration}</div>
+            <div class="slide__genres">
+                ${slide.genres.map((g, i) => `
+                    <span>${g}</span>
+                    ${i < slide.genres.length - 1 ? '<span class="slide__divider">|</span>' : ''}
+                `).join('')}
+            </div>
+            <div class="slide__buttons">
+                <button class="slide__button slide__button--primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    Play Now
+                </button>
+                <button class="slide__button slide__button--secondary">Trailer</button>
+            </div>
         </div>
     `;
     sliderContainer.appendChild(slideEl);
@@ -1048,3 +1059,22 @@ document.querySelectorAll('.password-toggle').forEach(button => {
         }
     });
 });
+// Сброс формы регистрации при каждом открытии
+const signupModal = document.getElementById('signupModal');
+if (signupModal) {
+    signupModal.addEventListener('transitionend', function(e) {
+        if (this.classList.contains('active') && e.propertyName === 'opacity') {
+            const form = document.getElementById('signupForm');
+            if (form) {
+                form.reset();
+                // Сброс ошибок
+                document.querySelectorAll('#signupModal .form__error').forEach(error => {
+                    error.classList.remove('visible');
+                });
+                document.querySelectorAll('#signupModal .form__input').forEach(input => {
+                    input.classList.remove('error');
+                });
+            }
+        }
+    });
+}

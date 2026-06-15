@@ -199,6 +199,9 @@ a:hover {
     justify-content: center;
     padding: 60px 80px 80px;
     text-align: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .slide.active {
@@ -206,20 +209,48 @@ a:hover {
     pointer-events: auto;
 }
 
-.slide-bg-1 {
-    background: linear-gradient(135deg, #d4d4d4 0%, #a8a8a8 50%, #909090 100%);
+.slide__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
 }
 
-.slide-bg-2 {
-    background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 50%, #0f0f1e 100%);
+.slide__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.slide-bg-3 {
-    background: linear-gradient(135deg, #3e2a2a 0%, #2e1a1a 50%, #1e0f0f 100%);
+.slide__title {
+    font-size: 52px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #ffffff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: -0.5px;
 }
 
-.slide-bg-4 {
-    background: linear-gradient(135deg, #2a3e2a 0%, #1a2e1a 50%, #0f1e0f 100%);
+.slide__duration {
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.slide__genres {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    margin-bottom: 32px;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.slide__divider {
+    color: rgba(255, 255, 255, 0.6);
 }
 
 .slide__rating {
@@ -232,44 +263,15 @@ a:hover {
     font-size: 13px;
     font-weight: 500;
     color: #1f2937;
-    margin-bottom: -24px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.slide__rating svg {
-    fill: #FFD700;
-}
-
-.slide__title {
-    font-size: 52px;
-    font-weight: 700;
-    margin-bottom: 16px;
-    color: #ffffff;
-    letter-spacing: -0.5px;
-}
-
-.slide__duration {
-    font-size: 15px;
     margin-bottom: 20px;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.slide__genres {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 15px;
-    margin-bottom: 32px;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.slide__divider {
-    color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    z-index: 2;
 }
 
 .slide__buttons {
     display: flex;
     gap: 16px;
+    z-index: 2;
 }
 
 .slide__button {
@@ -296,14 +298,34 @@ a:hover {
 }
 
 .slide__button--secondary {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.2);
     color: #ffffff;
     backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .slide__button--secondary:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.3);
 }
+
+/*
+.slide-bg-2 {
+    background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 50%, #0f0f1e 100%);
+}
+
+.slide-bg-3 {
+    background: linear-gradient(135deg, #3e2a2a 0%, #2e1a1a 50%, #1e0f0f 100%);
+}
+
+.slide-bg-4 {
+    background: linear-gradient(135deg, #2a3e2a 0%, #1a2e1a 50%, #0f1e0f 100%);
+}*/
+
+
+
+
+
+
 
 .slider__arrow {
     position: absolute;
@@ -473,12 +495,13 @@ a:hover {
 .stat__number {
     font-size: 36px;
     font-weight: 700;
-    color: #EC3343;
+    color: #ffffff;
     margin-bottom: 4px;
 }
 
 .stat__plus {
     font-size: 28px;
+    color: red;
 }
 
 .stat__label {
@@ -662,7 +685,7 @@ a:hover {
 .movie-card__image {
     position: relative;
     aspect-ratio: 2/3;
-    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+    background: linear-gradient(#c4c4c4c4 100%);
     border-radius: 12px;
     overflow: hidden;
     margin-bottom: 16px;
@@ -2180,5 +2203,31 @@ a:hover {
     .pricing-card__button {
         padding: 10px !important;
         font-size: 13px !important;
+    }
+}
+@media (max-width: 768px) {
+    .slide {
+        padding: 40px 20px 60px;
+    }
+    
+    .slide__title {
+        font-size: 28px !important;
+    }
+    
+    .slide__genres {
+        font-size: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .slide__buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .slide__button {
+        width: 100%;
+        justify-content: center;
     }
 }

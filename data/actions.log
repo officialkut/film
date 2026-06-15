@@ -1,2 +1,10 @@
 2026-06-11 09:57:38 | REGISTER | {"email":"kutmankambarov7@gmail.com"} | IP: 127.0.0.1
 2026-06-11 09:57:47 | LOGIN_SUCCESS | {"email":"kutmankambarov7@gmail.com"} | IP: 127.0.0.1
+2026-06-11 15:37:49 | LOGIN_SUCCESS | {"email":"kutmankambarov7@gmail.com"} | IP: 127.0.0.1
+2026-06-11 15:43:43 | LOGIN_FAILED | {"email":"qwerty@gmail.com"} | IP: 127.0.0.1
+2026-06-11 15:44:03 | LOGIN_FAILED | {"email":"qwerty@gmail.com"} | IP: 127.0.0.1
+2026-06-11 15:44:38 | LOGIN_FAILED | {"email":"qwerty@mail.ru"} | IP: 127.0.0.1
+2026-06-11 15:44:52 | LOGIN_FAILED | {"email":"qwerty@mail.ru"} | IP: 127.0.0.1
+2026-06-11 15:45:55 | LOGIN_FAILED | {"email":"kutman@gmail.com"} | IP: 127.0.0.1
+2026-06-11 15:47:33 | REGISTER | {"email":"kutman@gmail.com"} | IP: 127.0.0.1
+2026-06-11 15:47:59 | LOGIN_SUCCESS | {"email":"kutman@gmail.com"} | IP: 127.0.0.1

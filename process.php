@@ -96,12 +96,6 @@ function validate($data) {
             $errors['password'] = 'Пароль должен содержать не менее 8 символов';
         } elseif (strlen($password) > 128) {
             $errors['password'] = 'Пароль не должен превышать 128 символов';
-        } elseif (!preg_match('/[A-Z]/', $password)) {
-            $errors['password'] = 'Пароль должен содержать хотя бы одну заглавную букву';
-
-        } elseif (!preg_match('/[0-9]/', $password)) {
-            $errors['password'] = 'Пароль должен содержать хотя бы одну цифру';
-        }
     }
     
     // Валидация подтверждения пароля
@@ -214,7 +208,7 @@ function handleLogin() {
     // Поиск пользователя
     $users = getUsers();
     $foundUser = null;
-    
+    users
     foreach ($users as $user) {
         if ($user['email'] === $data['email']) {
             $foundUser = $user;

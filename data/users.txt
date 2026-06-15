@@ -1,1 +1,2 @@
 {"id":"user_6a2a5c61ed58d1.82409785","name":"Gore","email":"kutmankambarov7@gmail.com","password":"$2y$10$f09hpHKgWfflAYQ\/.LdBsOstRci5eVJeOiUdeX7PqwbesnPmUAtui","role":"user","created_at":"2026-06-11 09:57:38","ip":"127.0.0.1"}
+{"id":"user_6a2aae650e8e05.74467197","name":"kutma","email":"kutman@gmail.com","password":"$2y$10$KJo70rUvC.cXQUTAsZnaeujxCEnKpTYaM.Bb9dOn647J3xCzHNnPa","role":"user","created_at":"2026-06-11 15:47:33","ip":"127.0.0.1"}
